@@ -6,14 +6,17 @@ from django.utils.text import slugify
 
 class CustomUser(AbstractUser):
     email = models.EmailField(max_length=65, unique=True)
-    USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['username']
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = ["username"]
     bio = models.TextField(null=True, blank=True)
-    gender = models.CharField(max_length=10, null=True, blank=True, choices=(('M', 'Male'), ('F', 'Female')))
+    gender = models.CharField(
+        max_length=10, null=True, blank=True, choices=(("M", "Male"), ("F", "Female"))
+    )
     image = models.ImageField(upload_to="profile_pictures/", null=True, blank=True)
     website = models.URLField(max_length=65, blank=True, null=True)
     phone = models.CharField(max_length=15, blank=True, null=True)
     slug = models.SlugField(max_length=255, unique=True, null=True, blank=True)
+
     def save(self, *args, **kwargs):
         if self.username:
             self.slug = slugify(self.username)
